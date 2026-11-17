@@ -1,10 +1,9 @@
-1. Giới thiệu
 
-Dự án xây dựng giao diện danh mục sản phẩm cho website thương mại điện tử Little Things Studio bằng HTML5 và CSS3.
-
+# Dự án xây dựng giao diện danh mục sản phẩm cho website thương mại điện tử Little Things Studio bằng HTML5 và CSS3.
+## 1. Giới thiệu
 Mục tiêu là cải thiện cách trình bày sản phẩm, giúp khách hàng dễ dàng xem hình ảnh, tên và giá sản phẩm trên máy tính và điện thoại.
 
-2. Website tham khảo
+## 2. Website tham khảo
 
 Tên website: 19 Stationery
 
@@ -14,7 +13,7 @@ Khu vực đã khảo sát: Trang chủ, danh mục sản phẩm, chi tiết s�
 
 Khu vực lựa chọn cải tiến: Danh mục sản phẩm.
 
-3. Chức năng
+## 3. Chức năng
 
 Hiển thị danh sách 6 sản phẩm mẫu.
 
@@ -28,13 +27,13 @@ Hiển thị các danh mục sản phẩm minh họa.
 
 Các nút và bộ lọc chưa có chức năng xử lý dữ liệu thực tế.
 
-4. Công nghệ
+## 4. Công nghệ
 
 HTML5: Xây dựng cấu trúc trang web.
 
 CSS3: Thiết kế giao diện và responsive.
 
-5. Cách chạy
+## 5. Cách chạy
 
 Mở thư mục dự án ecommerce-ui-improvement.
 
@@ -42,7 +41,7 @@ Mở file index.html bằng trình duyệt Google Chrome.
 
 Website sẽ hiển thị trực tiếp, không cần cài đặt backend hoặc cơ sở dữ liệu.
 
-6. Cải tiến đã thực hiện
+## 6. Cải tiến đã thực hiện
 
 Trong quá trình chạy thử và kiểm tra giao diện website trên Google Chrome, em phát hiện một số vấn đề cần cải thiện:
 
@@ -61,7 +60,7 @@ Em đã thay thế bằng các hình ảnh JPG trong thư mục images, giúp gi
 Kiểm tra sau cải tiến
 
 Sau khi điều chỉnh, em mở lại website trên Google Chrome và sử dụng Chrome DevTools để kiểm tra giao diện trên máy tính và điện thoại, đảm bảo hình ảnh, văn bản và bố cục hiển thị phù hợp.
-7. Hỗ trợ từ AI
+## 7. Hỗ trợ từ AI
 
 Em sử dụng ChatGPT và GitHub Copilot để hỗ trợ phân tích phương án giao diện, tạo mã HTML/CSS và kiểm tra lỗi hiển thị.
 
