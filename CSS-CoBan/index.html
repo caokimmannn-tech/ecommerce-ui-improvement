@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 04 – CSS cơ bản | Cao Thị Kim Mẫn</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #f3f6fa;
+      color: #213643;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    header, section {
+      background-color: white;
+      border: 1px solid #dbe4ec;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+    }
+
+    .exercise-groups {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    a {
+      color: #145890;
+    }
+
+    a:hover, a:focus-visible {
+      background-color: #fff2bd;
+    }
+
+    @media (max-width: 600px) {
+      .exercise-groups {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>    
+      <h1>Lab 04 – CSS cơ bản</h1>
+      <p><strong>Họ và tên:</strong> Cao Thị Kim Mẫn</p>
+      <p><strong>MSSV:</strong> 89244020066</p>
+      <p><strong>Lớp học phần:</strong> vb2-04</p>
+      <p><a href="https://github.com/TEN-GITHUB-CUA-BA">GitHub cá nhân</a></p>
+    </header>
+
+    <section>
+      <h2>Giới thiệu Lab 04</h2>
+      <p>Trong Lab 04, em thực hành dùng CSS để định dạng trang HTML.
+        Qua từng bài, em quan sát cách màu sắc, kiểu chữ và khoảng cách
+        ảnh hưởng đến bố cục và khả năng đọc của trang web.</p>
+    </section>
+
+    <section>
+      <h2>Các bài thực hành</h2>
+      <div class="exercise-groups">
+        <div>
+          <h3>4.1–4.3 · Ba cách viết CSS</h3>
+          <ul>
+            <li><a href="Lab04/lab04-exercise01.html">4.1 – Adding Styles</a></li>
+            <li><a href="Lab04/lab04-exercise02.html">4.2 – Embedded Style Sheets</a></li>
+            <li><a href="Lab04/lab04-exercise03.html">4.3 – External Style Sheets</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>4.4–4.7 · Bộ chọn CSS</h3>
+          <ul>
+            <li><a href="Lab04/lab04-exercise04.html">4.4 – Element, Class, and ID Selectors</a></li>
+            <li><a href="Lab04/lab04-exercise05.html">4.5 – Attribute Selectors</a></li>
+            <li><a href="Lab04/lab04-exercise06.html">4.6 – Pseudo Selectors and Lists</a></li>
+            <li><a href="Lab04/lab04-exercise07.html">4.7 – Contextual Selectors</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>4.8–4.10 · Cascade, Box Model và nền</h3>
+          <ul>
+            <li><a href="Lab04/lab04-exercise08.html">4.8 – CSS Cascade</a></li>
+            <li><a href="Lab04/lab04-exercise09.html">4.9 – Borders, Margins, and Padding</a></li>
+            <li><a href="Lab04/lab04-exercise10.html">4.10 – Background Style</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>4.11–4.13 · Kiểu chữ và đoạn văn</h3>
+          <ul>
+            <li><a href="Lab04/lab04-exercise11.html">4.11 – CSS Font Sizes</a></li>
+            <li><a href="Lab04/lab04-exercise12.html">4.12 – CSS Fonts</a></li>
+            <li><a href="Lab04/lab04-exercise13.html">4.13 – CSS Paragraphs</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Kiến thức đã học</h2>
+      <ul>
+        <li>Em đã thử viết CSS trực tiếp trên thẻ, nhúng trong HTML và liên kết từ file riêng.</li>
+        <li>Em biết dùng bộ chọn theo thẻ, class, ID, thuộc tính, trạng thái và vị trí của phần tử.</li>
+        <li>Em quan sát cách trình duyệt chọn quy tắc khi nhiều bộ chọn cùng đặt màu cho một đoạn văn.</li>
+        <li>Em dùng margin, padding và border để tạo khoảng cách và viền cho khung ảnh.</li>
+        <li>Em dùng background-position để hiển thị biểu tượng Share từ ảnh sprite.</li>
+        <li>Em thực hành đổi font, đặt cỡ chữ bằng px và rem, căn lề và giãn dòng cho đoạn văn.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Tự đánh giá</h2>
+      <p>Qua Lab 04, em biết cách dùng bộ chọn CSS để định dạng màu sắc, kiểu chữ và khoảng cách trên trang web. 
+        Em thấy bài 4.12 khó nhất vì lúc đầu em thiếu dấu ngoặc đóng trong khối định dạng tiêu đề, khiến font của phần nội dung chưa đổi. 
+        Sau khi sửa và tải lại trang, em thấy rõ sự khác nhau giữa font tiêu đề và font nội dung. Em có thể áp dụng những gì đã học vào website bán phụ kiện văn phòng, chẳng hạn dùng padding để tách ảnh, tên và giá trong thẻ sản phẩm, rồi dùng hiệu ứng hover để làm nổi bật nút mua hàng. Em muốn luyện thêm cách kiểm tra lỗi CSS và bố trí giao diện trên điện thoại.</p>
+    </section>
+  </main>
+</body>
+</html>
