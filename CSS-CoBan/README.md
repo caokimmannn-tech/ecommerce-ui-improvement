@@ -29,4 +29,4 @@ hình nền, kiểu chữ và đoạn văn.
 ## Cách xem bài
 
 - Mở [trang chủ của Lab 04](./index.html) trên trình duyệt, rồi chọn Exercise muốn xem.
-- GitHub Pages: BỔ SUNG LINK SAU KHI TRIỂN KHAI.
+- GitHub Pages: [Xem trang chủ Lab 04 – CSS cơ bản](https://caokimmannn-tech.github.io/ecommerce-ui-improvement/CSS-CoBan/)
