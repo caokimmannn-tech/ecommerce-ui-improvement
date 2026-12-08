@@ -20,5 +20,5 @@ và tạo tương tác với người dùng.
 
 ## Cách xem bài
 
-Mở [trang portfolio trên GitHub Pages](DAN_LINK_GITHUB_PAGES_VAO_DAY),
+Mở [trang portfolio trên GitHub Pages](https://caokimmannn-tech.github.io/ecommerce-ui-improvement/JavaScript-Labs/#labs)),
 chọn Lab cần xem rồi bấm **Danh sách bài tập** để mở từng Exercise.
