@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Portfolio | Cao Thị Kim Mẫn</title>
+
+  <style>
+    :root {
+      --text: #29233e;
+      --muted: #5e536f;
+      --purple: #5c3596;
+      --border: #e9dff2;
+      --page: #fcf9ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--purple);
+      text-underline-offset: 0.2em;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .topbar,
+    .topbar nav,
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .topbar {
+      justify-content: space-between;
+      padding: 1.25rem 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      padding: clamp(1.5rem, 6vw, 4.5rem);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      background: radial-gradient(ellipse at top right, #f5d5e8, transparent 65%),
+                  #eee5ff;
+    }
+
+    .eyebrow,
+    .lab-label {
+      color: var(--purple);
+      font-size: 0.83rem;
+      font-weight: 750;
+      letter-spacing: 0.06em;
+    }
+
+    h1,
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.15;
+    }
+
+    h1 {
+      margin: 0.35rem 0 0.9rem;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+    }
+
+    h2 {
+      margin: 0 0 0.9rem;
+      font-size: clamp(1.65rem, 4vw, 2.4rem);
+    }
+
+    h3 {
+      margin: 0.35rem 0;
+      font-size: 1.16rem;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .profile-meta {
+      margin: 0.45rem 0 1.2rem;
+      color: var(--muted);
+    }
+
+    .button {
+      display: inline-block;
+      padding: 0.65rem 1rem;
+      border-radius: 0.8rem;
+      background: #49267e;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background: #613ba4;
+    }
+
+    .avatar {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: clamp(105px, 20vw, 190px);
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 5px solid white;
+      border-radius: 50%;
+      background: #e6d3ff;
+      color: #49267e;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 750;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    section {
+      margin: 2rem 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 1rem;
+    }
+
+    .card,
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 1.2rem;
+      background: white;
+    }
+
+    .panel {
+      padding: clamp(1.2rem, 4vw, 2rem);
+    }
+
+    .panel p + p {
+      margin-top: 0.85rem;
+    }
+
+    .card summary {
+      display: block;
+      padding: 1.2rem;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .card summary:hover {
+      background: #fbf6ff;
+      border-radius: inherit;
+    }
+
+    .card p,
+    .panel p,
+    footer {
+      color: var(--muted);
+    }
+
+    .open-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    .open-label::after {
+      content: "+";
+    }
+
+    .card[open] .open-label::after {
+      content: "−";
+    }
+
+    .card ul {
+      margin: 0;
+      padding: 0.85rem 1.1rem 1rem 2.2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .card li + li {
+      margin-top: 0.35rem;
+    }
+
+    footer {
+      padding: 1rem 0 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container" id="top">
+    <header class="topbar">
+      <a class="brand" href="#top">Kim Mẫn</a>
+
+      <nav aria-label="Điều hướng chính">
+        <a href="#labs">Bài thực hành</a>
+        <a href="#knowledge">Kiến thức</a>
+        <a href="#reflection">Tự đánh giá</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Portfolio · Phát triển ứng dụng thương mại điện tử</p>
+          <h1>JavaScript Labs</h1>
+          <p><strong>Cao Thị Kim Mẫn</strong> · Sinh viên Thương mại điện tử</p>
+          <p class="profile-meta">
+            MSSV: [89244020066] · Lớp học phần: [VB2-04]
+          </p>
+
+          <div class="actions">
+            <a class="button" href="#labs">Xem các bài Lab</a>
+            <a href="https://github.com/TEN-GITHUB">GitHub cá nhân</a>
+          </div>
+        </div>
+
+        <!-- Khi có ảnh, thay chữ KM bằng:
+        <img src="./avatar.jpg" alt="Ảnh đại diện của Cao Thị Kim Mẫn">
+        -->
+        <div class="avatar">KM</div>
+      </div>
+
+      <section class="panel" aria-labelledby="intro-heading">
+        <h2 id="intro-heading">Giới thiệu</h2>
+        <p>
+          Portfolio này tổng hợp kết quả thực hành của em qua ba bài Lab JavaScript.
+          Em bắt đầu với cách khai báo biến, viết hàm và xử lý dữ liệu, sau đó áp dụng
+          JavaScript để thay đổi nội dung HTML và phản hồi thao tác của người dùng.
+          Phần cuối sử dụng jQuery để tạo hiệu ứng và lấy dữ liệu bằng yêu cầu GET.
+          Qua các bài tập, em hiểu rõ hơn cách JavaScript giúp một trang web phản hồi
+          khi người dùng bấm nút, nhập dữ liệu hoặc tương tác với hình ảnh.
+        </p>
+      </section>
+
+      <section id="labs" aria-labelledby="labs-heading">
+        <h2 id="labs-heading">Các bài thực hành</h2>
+
+        <div class="grid">
+          <details class="card">
+            <summary>
+              <span class="lab-label">Lab 08</span>
+              <h3>Nền tảng JavaScript</h3>
+              <p>Biến, hàm, mảng và đối tượng.</p>
+              <span class="open-label">Danh sách bài tập</span>
+            </summary>
+            <ul>
+              <li><a href="./Lab08/lab08-walkthrough02.html">8.1–8.5 · Tải JavaScript và dùng Console</a></li>
+              <li><a href="./Lab08/lab08-walkthrough06.html">8.6 · String, Date và Math</a></li>
+              <li><a href="./Lab08/lab08-walkthrough07.html">8.7 · Mảng và bảng lịch</a></li>
+              <li><a href="./Lab08/lab08-walkthrough08.html">8.8 · Hàm JavaScript</a></li>
+              <li><a href="./Lab08/lab08-walkthrough09.html">8.9 · Truyền hàm làm tham số</a></li>
+              <li><a href="./Lab08/lab08-walkthrough10.html">8.10 · Đối tượng đơn hàng</a></li>
+              <li><a href="./Lab08/lab08-walkthrough11.html">8.11 · Mảng đối tượng</a></li>
+            </ul>
+          </details>
+
+          <details class="card">
+            <summary>
+              <span class="lab-label">Lab 09</span>
+              <h3>DOM và sự kiện</h3>
+              <p>Cập nhật nội dung trang và xử lý thao tác của người dùng.</p>
+              <span class="open-label">Danh sách bài tập</span>
+            </summary>
+            <ul>
+              <li><a href="./Lab09/lab09-walkthrough01.html">9.1 · Chọn phần tử trong DOM</a></li>
+              <li><a href="./Lab09/lab09-walkthrough02.html">9.2 · Quan hệ giữa các nút</a></li>
+              <li><a href="./Lab09/lab09-walkthrough03.html">9.3 · Thêm và xóa phần tử</a></li>
+              <li><a href="./Lab09/lab09-walkthrough04.html">9.4 · Xử lý sự kiện chuột</a></li>
+              <li><a href="./Lab09/lab09-walkthrough05.html">9.5–9.6 · Sự kiện load và gỡ lỗi</a></li>
+              <li><a href="./Lab09/lab09-walkthrough07.html">9.7 · Sự kiện focus và blur</a></li>
+              <li><a href="./Lab09/lab09-walkthrough08.html">9.8 · Kiểm tra biểu mẫu</a></li>
+            </ul>
+          </details>
+
+          <details class="card">
+            <summary>
+              <span class="lab-label">Lab 10</span>
+              <h3>Tương tác với jQuery</h3>
+              <p>Bộ chọn, hiệu ứng và yêu cầu GET.</p>
+              <span class="open-label">Danh sách bài tập</span>
+            </summary>
+            <ul>
+              <li><a href="./Lab10/lab10-walkthrough01.html">10.1–10.2 · Cài đặt và bộ chọn cơ bản</a></li>
+              <li><a href="./Lab10/lab10-walkthrough03.html">10.3 · Bộ chọn nâng cao</a></li>
+              <li><a href="./Lab10/lab10-walkthrough04.html">10.4 · Xử lý sự kiện</a></li>
+              <li><a href="./Lab10/lab10-walkthrough05.html">10.5 · Chèn phần tử</a></li>
+              <li><a href="./Lab10/lab10-walkthrough06.html">10.6 · Hiệu ứng Fade và Slide</a></li>
+              <li><a href="./Lab10/lab10-walkthrough07.html">10.7 · Xem trước ảnh khi rê chuột</a></li>
+              <li><a href="./Lab10/lab10-walkthrough08.html">10.8 · Chuỗi hiệu ứng</a></li>
+              <li><a href="./Lab10/lab10-walkthrough09.html">10.9 · Gửi yêu cầu GET</a></li>
+              <li><a href="./Lab10/lab10-walkthrough10.html">10.10 · Xử lý kết quả bằng jqXHR</a></li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="panel" id="knowledge" aria-labelledby="knowledge-heading">
+        <h2 id="knowledge-heading">Kiến thức đã học</h2>
+
+        <p>
+          <strong>Lab 08 · Nền tảng JavaScript.</strong>
+          Em biết cách nhúng JavaScript trực tiếp trong HTML và liên kết tệp
+          JavaScript bên ngoài. Qua bài bảng lịch, em dùng mảng để lưu tên các ngày
+          và dùng vòng lặp để tạo các ô từ ngày 1 đến ngày 30. Qua bài đơn hàng,
+          em dùng đối tượng để lưu tên sản phẩm, giá và số lượng, rồi viết hàm
+          để tính thành tiền. Em cũng biết dùng Console để kiểm tra giá trị biến
+          và tìm lỗi trong mã.
+        </p>
+
+        <p>
+          <strong>Lab 09 · DOM và sự kiện.</strong>
+          Em biết cách tìm phần tử bằng ID, class và bộ chọn CSS, sau đó thay đổi
+          nội dung hoặc kiểu hiển thị. Em đã dùng JavaScript để thêm một đoạn văn,
+          xóa một mục trong danh sách, xử lý sự kiện bấm nút và rê chuột. Khi làm
+          biểu mẫu, em dùng sự kiện gửi form để phát hiện ô trống, chặn gửi và
+          hiển thị thông báo. Em cũng tập đặt điểm dừng trong DevTools để xem
+          giá trị của biến tại một dòng lệnh cụ thể.
+        </p>
+
+        <p>
+          <strong>Lab 10 · jQuery.</strong>
+          Em biết cách tải thư viện jQuery và dùng bộ chọn để cập nhật nhiều
+          phần tử. Em đã thực hành gắn sự kiện bằng <code>.on()</code>, chèn ảnh vào
+          trang và tạo hiệu ứng bằng <code>.fadeIn()</code>, <code>.slideToggle()</code>
+          và <code>.animate()</code>. Với yêu cầu GET, em thực hành cách dùng
+          <code>.done()</code>, <code>.fail()</code> và <code>.always()</code>
+          để xử lý dữ liệu, báo lỗi và tắt biểu tượng đang tải.
+        </p>
+      </section>
+
+      <section class="panel" id="reflection" aria-labelledby="reflection-heading">
+        <h2 id="reflection-heading">Tự đánh giá</h2>
+
+        <p>
+          Sau ba bài Lab, em hiểu cách kết hợp HTML, CSS và JavaScript để trang web
+          phản hồi thao tác của người dùng. Lab 09 hữu ích nhất với em vì em có thể
+          áp dụng phần kiểm tra biểu mẫu vào trang đặt hàng cho shop phụ kiện văn
+          phòng. Chẳng hạn, nếu khách bỏ trống số điện thoại, trang có thể báo ngay
+          ô cần điền trước khi gửi đơn. Phần em thấy khó nhất là lần theo lỗi khi
+          JavaScript không chạy. Việc kiểm tra đường dẫn tệp và đọc thông báo trong
+          Console giúp em xác định chỗ cần sửa. Em muốn luyện thêm cách dùng điểm
+          dừng và xử lý yêu cầu GET thất bại để giao diện báo rõ tình trạng khi
+          dữ liệu không tải được.
+        </p>
+      </section>
+    </main>
+
+    <footer>Cao Thị Kim Mẫn · JavaScript Portfolio</footer>
+  </div>
+</body>
+</html>
