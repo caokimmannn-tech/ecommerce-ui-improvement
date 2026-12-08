@@ -1,149 +1,406 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Khám phá những món đồ nhỏ xinh tại 19 Stationery.">
-  <title>Danh mục sản phẩm | 19 Stationery</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>JavaScript Portfolio | Cao Thị Kim Mẫn</title>
+
+  <style>
+    :root {
+      --text: #29233e;
+      --muted: #5e536f;
+      --purple: #5c3596;
+      --border: #e9dff2;
+      --page: #fcf9ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--purple);
+      text-underline-offset: 0.2em;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .topbar,
+    .topbar nav,
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .topbar {
+      justify-content: space-between;
+      padding: 1.25rem 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      padding: clamp(1.5rem, 6vw, 4.5rem);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      background: radial-gradient(ellipse at top right, #f5d5e8, transparent 65%),
+                  #eee5ff;
+    }
+
+    .eyebrow,
+    .lab-label {
+      color: var(--purple);
+      font-size: 0.83rem;
+      font-weight: 750;
+      letter-spacing: 0.06em;
+    }
+
+    h1,
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.15;
+    }
+
+    h1 {
+      margin: 0.35rem 0 0.9rem;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+    }
+
+    h2 {
+      margin: 0 0 0.9rem;
+      font-size: clamp(1.65rem, 4vw, 2.4rem);
+    }
+
+    h3 {
+      margin: 0.35rem 0;
+      font-size: 1.16rem;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .profile-meta {
+      margin: 0.45rem 0 1.2rem;
+      color: var(--muted);
+    }
+
+    .button {
+      display: inline-block;
+      padding: 0.65rem 1rem;
+      border-radius: 0.8rem;
+      background: #49267e;
+      color: white;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background: #613ba4;
+    }
+
+    .avatar {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: clamp(105px, 20vw, 190px);
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 5px solid white;
+      border-radius: 50%;
+      background: #e6d3ff;
+      color: #49267e;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 750;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    section {
+      margin: 2rem 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 1rem;
+    }
+
+    .card,
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: 1.2rem;
+      background: white;
+    }
+
+    .panel {
+      padding: clamp(1.2rem, 4vw, 2rem);
+    }
+
+    .panel p + p {
+      margin-top: 0.85rem;
+    }
+
+    .card summary {
+      display: block;
+      padding: 1.2rem;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .card summary:hover {
+      background: #fbf6ff;
+      border-radius: inherit;
+    }
+
+    .card p,
+    .panel p,
+    footer {
+      color: var(--muted);
+    }
+
+    .open-label {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    .open-label::after {
+      content: "+";
+    }
+
+    .card[open] .open-label::after {
+      content: "−";
+    }
+
+    .card ul {
+      margin: 0;
+      padding: 0.85rem 1.1rem 1rem 2.2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .card li + li {
+      margin-top: 0.35rem;
+    }
+
+    footer {
+      padding: 1rem 0 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
+  <div class="container" id="top">
+    <header class="topbar">
+      <a class="brand" href="#top">Kim Mẫn</a>
 
-  <div class="announcement">
-    <p>Một chút dễ thương cho ngày của bạn <span aria-hidden="true">✷</span> Miễn phí vận chuyển từ 299.000đ</p>
-  </div>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#" aria-label="19 Stationery - Trang chủ">
-        <span class="brand-mark" aria-hidden="true">19</span>
-        <span class="brand-name">19 <span>Stationery</span></span>
-      </a>
-
-      <nav class="main-nav" aria-label="Điều hướng chính">
-        <a href="#">Trang chủ</a>
-        <a class="active" href="#" aria-current="page">Sản phẩm</a>
-        <a href="#">Về chúng mình</a>
-        <a href="#">Góc nhỏ</a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#labs">Bài thực hành</a>
+        <a href="#knowledge">Kiến thức</a>
+        <a href="#reflection">Tự đánh giá</a>
       </nav>
+    </header>
 
-      <a class="cart-link" href="#" aria-label="Giỏ hàng">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5h2l2.2 10.1a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 1.9-1.4l1.5-6.1H7"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
-        <span>Giỏ hàng</span>
-        <span class="cart-count">0</span>
-      </a>
-    </div>
-  </header>
+    <main>
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Portfolio · Phát triển ứng dụng thương mại điện tử</p>
+          <h1>JavaScript Labs</h1>
+          <p><strong>Cao Thị Kim Mẫn</strong> · Sinh viên Thương mại điện tử</p>
+          <p class="profile-meta">
+            MSSV: [89244020066] · Lớp học phần: [VB2-04]
+          </p>
 
-  <main>
-    <section class="page-intro" aria-labelledby="page-title">
-      <div class="breadcrumbs"><a href="#">Trang chủ</a><span aria-hidden="true">/</span><span>Sản phẩm</span></div>
-      <span class="eyebrow"><span aria-hidden="true">✿</span> Những món xinh xắn</span>
-      <h1 id="page-title">Danh mục <span>sản phẩm</span></h1>
-      <p>Chọn một niềm vui nho nhỏ để mang theo mỗi ngày nhé.</p>
-      <span class="intro-doodle doodle-one" aria-hidden="true">✳</span>
-      <span class="intro-doodle doodle-two" aria-hidden="true">♡</span>
-    </section>
-
-    <section class="catalog layout-container" aria-label="Danh sách sản phẩm">
-      <div class="catalog-toolbar">
-        <div class="category-filters" aria-label="Lọc theo danh mục">
-          <span class="filter-label">Danh mục:</span>
-          <button class="filter-chip selected" type="button" aria-pressed="true">Tất cả <span>06</span></button>
-          <button class="filter-chip" type="button" aria-pressed="false">Đồ trang trí</button>
-          <button class="filter-chip" type="button" aria-pressed="false">Phụ kiện</button>
-          <button class="filter-chip" type="button" aria-pressed="false">Giấy &amp; thiệp</button>
+          <div class="actions">
+            <a class="button" href="#labs">Xem các bài Lab</a>
+            <a href="https://github.com/TEN-GITHUB">GitHub cá nhân</a>
+          </div>
         </div>
-        <p class="product-count">Hiển thị <strong>06</strong> sản phẩm</p>
+
+        <!-- Khi có ảnh, thay chữ KM bằng:
+        <img src="./avatar.jpg" alt="Ảnh đại diện của Cao Thị Kim Mẫn">
+        -->
+        <div class="avatar">KM</div>
       </div>
 
-      <div class="product-grid">
-        <article class="product-card">
-          <a class="product-image image-sticker" href="#" aria-label="Xem Sticker">
-            <span class="product-badge">Bán chạy</span>
-            <img src="images/8a0975822062a03cf973.jpg" alt="Các tờ sticker nhiều màu sắc">
-            <span class="quick-view">Một tờ đầy niềm vui ✿</span>
-          </a>
-          <div class="product-info">
-            <div class="product-meta"><span class="product-category">Đồ trang trí</span><span class="rating">★ 4.9</span></div>
-            <h2><a href="#">Sticker Ngày Nắng</a></h2>
-            <div class="product-bottom"><p class="price">35.000 <span>₫</span></p><a class="product-button" href="#">Xem sản phẩm <span aria-hidden="true">↗</span></a></div>
-          </div>
-        </article>
+      <section class="panel" aria-labelledby="intro-heading">
+        <h2 id="intro-heading">Giới thiệu</h2>
+        <p>
+          Portfolio này tổng hợp kết quả thực hành của em qua ba bài Lab JavaScript.
+          Em bắt đầu với cách khai báo biến, viết hàm và xử lý dữ liệu, sau đó áp dụng
+          JavaScript để thay đổi nội dung HTML và phản hồi thao tác của người dùng.
+          Phần cuối sử dụng jQuery để tạo hiệu ứng và lấy dữ liệu bằng yêu cầu GET.
+          Qua các bài tập, em hiểu rõ hơn cách JavaScript giúp một trang web phản hồi
+          khi người dùng bấm nút, nhập dữ liệu hoặc tương tác với hình ảnh.
+        </p>
+      </section>
 
-        <article class="product-card">
-          <a class="product-image image-mousepad" href="#" aria-label="Xem Lót chuột">
-            <span class="product-badge badge-new">Mới về</span>
-            <img src="images/6c1bd19a847a04245d6b.jpg" alt="Các mẫu lót chuột nhiều màu sắc">
-            <span class="quick-view">Êm ái cho góc bàn xinh</span>
-          </a>
-          <div class="product-info">
-            <div class="product-meta"><span class="product-category">Đồ dùng</span><span class="rating">★ 5.0</span></div>
-            <h2><a href="#">Lót chuột Mây Nhỏ</a></h2>
-            <div class="product-bottom"><p class="price">129.000 <span>₫</span></p><a class="product-button" href="#">Xem sản phẩm <span aria-hidden="true">↗</span></a></div>
-          </div>
-        </article>
+      <section id="labs" aria-labelledby="labs-heading">
+        <h2 id="labs-heading">Các bài thực hành</h2>
 
-        <article class="product-card">
-          <a class="product-image image-keychain" href="#" aria-label="Xem Móc khóa">
-            <img src="images/d2eb1cb7dd575d090446.jpg" alt="Móc khóa hình chú thỏ">
-            <span class="quick-view">Bạn thỏ đi cùng bạn</span>
-          </a>
-          <div class="product-info">
-            <div class="product-meta"><span class="product-category">Phụ kiện</span><span class="rating">★ 4.8</span></div>
-            <h2><a href="#">Móc khóa Thỏ Bông</a></h2>
-            <div class="product-bottom"><p class="price">69.000 <span>₫</span></p><a class="product-button" href="#">Xem sản phẩm <span aria-hidden="true">↗</span></a></div>
-          </div>
-        </article>
+        <div class="grid">
+          <details class="card">
+            <summary>
+              <span class="lab-label">Lab 08</span>
+              <h3>Nền tảng JavaScript</h3>
+              <p>Biến, hàm, mảng và đối tượng.</p>
+              <span class="open-label">Danh sách bài tập</span>
+            </summary>
+            <ul>
+              <li><a href="./Lab08/lab08-walkthrough02.html">8.1–8.5 · Tải JavaScript và dùng Console</a></li>
+              <li><a href="./Lab08/lab08-walkthrough06.html">8.6 · String, Date và Math</a></li>
+              <li><a href="./Lab08/lab08-walkthrough07.html">8.7 · Mảng và bảng lịch</a></li>
+              <li><a href="./Lab08/lab08-walkthrough08.html">8.8 · Hàm JavaScript</a></li>
+              <li><a href="./Lab08/lab08-walkthrough09.html">8.9 · Truyền hàm làm tham số</a></li>
+              <li><a href="./Lab08/lab08-walkthrough10.html">8.10 · Đối tượng đơn hàng</a></li>
+              <li><a href="./Lab08/lab08-walkthrough11.html">8.11 · Mảng đối tượng</a></li>
+            </ul>
+          </details>
 
-        <article class="product-card">
-          <a class="product-image image-postcard" href="#" aria-label="Xem Postcard">
-            <img src="images/81e28666d38653d80a97.jpg" alt="Bưu thiếp minh họa nhiều màu sắc">
-            <span class="quick-view">Gửi một lời thương ♡</span>
-          </a>
-          <div class="product-info">
-            <div class="product-meta"><span class="product-category">Giấy &amp; thiệp</span><span class="rating">★ 4.9</span></div>
-            <h2><a href="#">Postcard Vườn Hoa</a></h2>
-            <div class="product-bottom"><p class="price">25.000 <span>₫</span></p><a class="product-button" href="#">Xem sản phẩm <span aria-hidden="true">↗</span></a></div>
-          </div>
-        </article>
+          <details class="card">
+            <summary>
+              <span class="lab-label">Lab 09</span>
+              <h3>DOM và sự kiện</h3>
+              <p>Cập nhật nội dung trang và xử lý thao tác của người dùng.</p>
+              <span class="open-label">Danh sách bài tập</span>
+            </summary>
+            <ul>
+              <li><a href="./Lab09/lab09-walkthrough01.html">9.1 · Chọn phần tử trong DOM</a></li>
+              <li><a href="./Lab09/lab09-walkthrough02.html">9.2 · Quan hệ giữa các nút</a></li>
+              <li><a href="./Lab09/lab09-walkthrough03.html">9.3 · Thêm và xóa phần tử</a></li>
+              <li><a href="./Lab09/lab09-walkthrough04.html">9.4 · Xử lý sự kiện chuột</a></li>
+              <li><a href="./Lab09/lab09-walkthrough05.html">9.5–9.6 · Sự kiện load và gỡ lỗi</a></li>
+              <li><a href="./Lab09/lab09-walkthrough07.html">9.7 · Sự kiện focus và blur</a></li>
+              <li><a href="./Lab09/lab09-walkthrough08.html">9.8 · Kiểm tra biểu mẫu</a></li>
+            </ul>
+          </details>
 
-        <article class="product-card">
-          <a class="product-image image-bookmark" href="#" aria-label="Xem Bookmark">
-            <img src="images/13a2d2fe131e9340ca0f.jpg" alt="Các mẫu bookmark nhiều màu sắc">
-            <span class="quick-view">Đánh dấu trang thật xinh</span>
-          </a>
-          <div class="product-info">
-            <div class="product-meta"><span class="product-category">Giấy &amp; thiệp</span><span class="rating">★ 4.7</span></div>
-            <h2><a href="#">Bookmark Lá Dịu Êm</a></h2>
-            <div class="product-bottom"><p class="price">29.000 <span>₫</span></p><a class="product-button" href="#">Xem sản phẩm <span aria-hidden="true">↗</span></a></div>
-          </div>
-        </article>
+          <details class="card">
+            <summary>
+              <span class="lab-label">Lab 10</span>
+              <h3>Tương tác với jQuery</h3>
+              <p>Bộ chọn, hiệu ứng và yêu cầu GET.</p>
+              <span class="open-label">Danh sách bài tập</span>
+            </summary>
+            <ul>
+              <li><a href="./Lab10/lab10-walkthrough01.html">10.1–10.2 · Cài đặt và bộ chọn cơ bản</a></li>
+              <li><a href="./Lab10/lab10-walkthrough03.html">10.3 · Bộ chọn nâng cao</a></li>
+              <li><a href="./Lab10/lab10-walkthrough04.html">10.4 · Xử lý sự kiện</a></li>
+              <li><a href="./Lab10/lab10-walkthrough05.html">10.5 · Chèn phần tử</a></li>
+              <li><a href="./Lab10/lab10-walkthrough06.html">10.6 · Hiệu ứng Fade và Slide</a></li>
+              <li><a href="./Lab10/lab10-walkthrough07.html">10.7 · Xem trước ảnh khi rê chuột</a></li>
+              <li><a href="./Lab10/lab10-walkthrough08.html">10.8 · Chuỗi hiệu ứng</a></li>
+              <li><a href="./Lab10/lab10-walkthrough09.html">10.9 · Gửi yêu cầu GET</a></li>
+              <li><a href="./Lab10/lab10-walkthrough10.html">10.10 · Xử lý kết quả bằng jqXHR</a></li>
+            </ul>
+          </details>
+        </div>
+      </section>
 
-        <article class="product-card">
-          <a class="product-image image-card" href="#" aria-label="Xem Thiệp chúc mừng">
-            <span class="product-badge badge-limited">Gửi lời thương</span>
-            <img src="images/ca6f0133c0d3408d19c2.jpg" alt="Các huy hiệu chúc mừng nhiều màu sắc">
-            <span class="quick-view">Viết lời chúc từ bạn ♡</span>
-          </a>
-          <div class="product-info">
-            <div class="product-meta"><span class="product-category">Giấy &amp; thiệp</span><span class="rating">★ 5.0</span></div>
-            <h2><a href="#">Thiệp Chúc Mừng</a></h2>
-            <div class="product-bottom"><p class="price">39.000 <span>₫</span></p><a class="product-button" href="#">Xem sản phẩm <span aria-hidden="true">↗</span></a></div>
-          </div>
-        </article>
-      </div>
-    </section>
+      <section class="panel" id="knowledge" aria-labelledby="knowledge-heading">
+        <h2 id="knowledge-heading">Kiến thức đã học</h2>
 
-    <section class="note-banner layout-container" aria-label="Lời nhắn từ 19 Stationery">
-      <span class="note-flower" aria-hidden="true">✿</span>
-      <p>Mỗi món đồ nhỏ đều được gói ghém bằng thật nhiều yêu thương.</p>
-      <span class="note-heart" aria-hidden="true">♡</span>
-    </section>
-  </main>
+        <p>
+          <strong>Lab 08 · Nền tảng JavaScript.</strong>
+          Em biết cách nhúng JavaScript trực tiếp trong HTML và liên kết tệp
+          JavaScript bên ngoài. Qua bài bảng lịch, em dùng mảng để lưu tên các ngày
+          và dùng vòng lặp để tạo các ô từ ngày 1 đến ngày 30. Qua bài đơn hàng,
+          em dùng đối tượng để lưu tên sản phẩm, giá và số lượng, rồi viết hàm
+          để tính thành tiền. Em cũng biết dùng Console để kiểm tra giá trị biến
+          và tìm lỗi trong mã.
+        </p>
 
-  <footer class="site-footer">
-    <p>© 2025 19 Stationery <span aria-hidden="true">✷</span> Made with love, for little joys.</p>
-  </footer>
+        <p>
+          <strong>Lab 09 · DOM và sự kiện.</strong>
+          Em biết cách tìm phần tử bằng ID, class và bộ chọn CSS, sau đó thay đổi
+          nội dung hoặc kiểu hiển thị. Em đã dùng JavaScript để thêm một đoạn văn,
+          xóa một mục trong danh sách, xử lý sự kiện bấm nút và rê chuột. Khi làm
+          biểu mẫu, em dùng sự kiện gửi form để phát hiện ô trống, chặn gửi và
+          hiển thị thông báo. Em cũng tập đặt điểm dừng trong DevTools để xem
+          giá trị của biến tại một dòng lệnh cụ thể.
+        </p>
+
+        <p>
+          <strong>Lab 10 · jQuery.</strong>
+          Em biết cách tải thư viện jQuery và dùng bộ chọn để cập nhật nhiều
+          phần tử. Em đã thực hành gắn sự kiện bằng <code>.on()</code>, chèn ảnh vào
+          trang và tạo hiệu ứng bằng <code>.fadeIn()</code>, <code>.slideToggle()</code>
+          và <code>.animate()</code>. Với yêu cầu GET, em thực hành cách dùng
+          <code>.done()</code>, <code>.fail()</code> và <code>.always()</code>
+          để xử lý dữ liệu, báo lỗi và tắt biểu tượng đang tải.
+        </p>
+      </section>
+
+      <section class="panel" id="reflection" aria-labelledby="reflection-heading">
+        <h2 id="reflection-heading">Tự đánh giá</h2>
+
+        <p>
+          Sau ba bài Lab, em hiểu cách kết hợp HTML, CSS và JavaScript để trang web
+          phản hồi thao tác của người dùng. Lab 09 hữu ích nhất với em vì em có thể
+          áp dụng phần kiểm tra biểu mẫu vào trang đặt hàng cho shop phụ kiện văn
+          phòng. Chẳng hạn, nếu khách bỏ trống số điện thoại, trang có thể báo ngay
+          ô cần điền trước khi gửi đơn. Phần em thấy khó nhất là lần theo lỗi khi
+          JavaScript không chạy. Việc kiểm tra đường dẫn tệp và đọc thông báo trong
+          Console giúp em xác định chỗ cần sửa. Em muốn luyện thêm cách dùng điểm
+          dừng và xử lý yêu cầu GET thất bại để giao diện báo rõ tình trạng khi
+          dữ liệu không tải được.
+        </p>
+      </section>
+    </main>
+
+    <footer>Cao Thị Kim Mẫn · JavaScript Portfolio</footer>
+  </div>
 </body>
 </html>
