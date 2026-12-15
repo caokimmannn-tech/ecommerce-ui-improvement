@@ -1,0 +1,17 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><main class="home"><a href="index.html">← Trang bài tập</a><h1>jQuery trên LMS UEH</h1><p>Mở môn học thật, F12 → Console. Chạy đoạn mã sau. Nếu LMS chưa có jQuery, nạp thư viện trước (xem README).</p><button onclick="navigator.clipboard.writeText(document.querySelector('pre').textContent)">Sao chép code</button><pre>(async function(){
+const $=window.jQuery;if(!$){console.error(&#x27;Trang chưa có jQuery. Hãy nạp jQuery trước.&#x27;);return;}
+const assignments=$(&#x27;.modtype_assign&#x27;);
+console.log(&#x27;BÀI NỘP THỨ 5:&#x27;,assignments.eq(4).find(&#x27;.instancename&#x27;).text().trim()||&#x27;Không đủ 5 bài hoặc selector chưa phù hợp&#x27;);
+const rows=[];const sections=$(&#x27;li.section, section.course-section, li.course-section&#x27;).filter(function(){return $(this).find(&#x27;.sectionname, .section-title, [data-for=&quot;section_title&quot;]&#x27;).length&gt;0});
+for(const section of sections.toArray()){
+ const s=$(section),name=s.find(&#x27;.sectionname, .section-title, [data-for=&quot;section_title&quot;]&#x27;).first().text().trim();const items=s.find(&#x27;.modtype_assign&#x27;);
+ if(!items.length){rows.push({ &#x27;Chủ đề&#x27;:name,&#x27;Có bài tập&#x27;:&#x27;Không&#x27;,&#x27;Bài tập&#x27;:&#x27;—&#x27;,&#x27;Deadline&#x27;:&#x27;—&#x27;});continue;}
+ for(const item of items.toArray()){
+ const a=$(item),title=a.find(&#x27;.instancename&#x27;).text().trim(),link=a.find(&#x27;a[href*=&quot;/mod/assign/view.php&quot;]&#x27;).first().attr(&#x27;href&#x27;);let deadline=&#x27;Không tìm thấy ngày hạn&#x27;;
+ try{const response=await fetch(link,{credentials:&#x27;same-origin&#x27;});if(!response.ok)throw Error(response.status);const doc=$(&#x27;&lt;div&gt;&#x27;).append($.parseHTML(await response.text(),document,false));const label=doc.find(&#x27;th,dt,strong,b&#x27;).filter(function(){return /^(due date|due|hạn nộp|ngày đến hạn|ngày hết hạn|đến hạn)\s*:?$/i.test($(this).text().trim())}).first();const value=label.is(&#x27;dt&#x27;)?label.next(&#x27;dd&#x27;).text():label.closest(&#x27;tr&#x27;).find(&#x27;td&#x27;).last().text()||label.parent().text();if(value.trim())deadline=value.trim();else {const dates=doc.find(&#x27;[data-region=&quot;activity-dates&quot;]&#x27;).text().trim();const match=dates.match(/(?:Due|Hạn nộp|Ngày đến hạn|Đến hạn)\s*:\s*([^\n]+)/i);if(match)deadline=match[1].trim();}}catch(e){deadline=&#x27;Không đọc được trang bài tập&#x27;;}
+ rows.push({&#x27;Chủ đề&#x27;:name,&#x27;Có bài tập&#x27;:&#x27;Có&#x27;,&#x27;Bài tập&#x27;:title,&#x27;Deadline&#x27;:deadline});
+ }
+}
+console.table(rows);if(!sections.length)console.warn(&#x27;Không tìm thấy chủ đề; cần kiểm tra cấu trúc LMS thực tế.&#x27;);
+})();
+</pre></main></html>

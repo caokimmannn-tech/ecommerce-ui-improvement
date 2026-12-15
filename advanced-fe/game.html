@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Flappy Mèo</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #container {
+            position: relative;
+            width: 100%;
+            max-width: 640px;
+            height: 420px;
+            overflow: hidden;
+            background: linear-gradient(#b8ddd8, #fff5dc);
+            border: 3px solid #315b47;
+            border-radius: 18px;
+            margin: auto
+        }
+
+        #bird {
+            position: absolute;
+            width: 42px;
+            height: 38px;
+            left: 15%;
+            background: url('assets/cat.svg') center/contain no-repeat
+        }
+
+        .pole {
+            position: absolute;
+            width: 58px;
+            background: repeating-linear-gradient(90deg, #477c61 0 12px, #75ab83 12px 24px);
+            border: 3px solid #315b47;
+            border-radius: 8px;
+            box-sizing: border-box
+        }
+
+        #pole_1 {
+            top: 0
+        }
+
+        #pole_2 {
+            bottom: 0
+        }
+
+        #hud {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 2;
+            font-weight: bold;
+            color: #203c31
+        }
+
+        #message {
+            position: absolute;
+            inset: 35% 8% auto;
+            padding: 20px;
+            background: #fffef5ee;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 24px;
+            z-index: 3
+        }
+
+        .gamewrap {
+            text-align: center
+        }
+    </style>
+</head>
+
+<body>
+    <main class="gamewrap"><a href="index.html">← Trang bài tập</a>
+        <h1>Flappy Mèo</h1>
+        <p>Giữ phím ↓ để bay lên, thả để rơi xuống.</p>
+        <div id="container">
+            <div id="bird"></div>
+            <div class="pole" id="pole_1"></div>
+            <div class="pole" id="pole_2"></div>
+            <div id="hud"><span id="level"></span><span id="score"></span><span id="best"></span></div>
+            <div id="message">Sẵn sàng?</div>
+        </div>
+        <p><button id="play_btn">Bắt đầu / Chơi lại</button> <button id="pause">Tạm dừng / Tiếp tục</button></p>
+        <p>Level 1: 40 ms · Level 2: 30 ms · Level 3: 25 ms · Level 4: 20 ms</p>
+        <p id="dependency" role="alert"></p>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>

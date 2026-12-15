@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Mèo Studio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xzoom@1.0.15/dist/xzoom.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-star-rating@4.1.2/css/star-rating.min.css">
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-star-rating@4.1.2/themes/krajee-svg/theme.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container"><a class="navbar-brand" href="ecommerce.html">MÈO STUDIO</a>
+            <ul class="nav navbar-nav navbar-right">
+                <li><a href="index.html">Bài tập</a></li>
+                <li><a href="ecommerce-status.html">Giỏ hàng <span id="count" class="badge">0</span></a></li>
+            </ul>
+        </div>
+    </nav>
+    <main class="container">
+        <div id="banner" class="carousel slide" data-ride="carousel">
+            <div class="carousel-inner">
+                <div class="item active hero"><small>THE DESK COLLECTION</small>
+                    <h1>Góc nhỏ, niềm vui lớn.</h1>
+                    <p>Phụ kiện văn phòng mang dấu ấn riêng.</p>
+                </div>
+                <div class="item hero">
+                    <h1>Chạm vào cảm hứng.</h1>
+                    <p>Khám phá bộ sưu tập pastel.</p>
+                </div>
+            </div><a class="right carousel-control" href="#banner" data-slide="next">›</a>
+        </div>
+        <div class="row">
+            <aside class="col-sm-3">
+                <h3>Danh mục</h3><select id="category" class="form-control">
+                    <option value="">Tất cả</option>
+                    <option>Sticker</option>
+                    <option>Lót chuột</option>
+                    <option>Lót ly</option>
+                    <option>Postcard</option>
+                </select>
+                <h3>Tìm kiếm</h3><input id="search" class="form-control" placeholder="Tên sản phẩm">
+            </aside>
+            <section class="col-sm-9">
+                <h2>Sản phẩm nổi bật</h2>
+                <div class="row" id="products"></div>
+            </section>
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xzoom@1.0.15/dist/xzoom.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-star-rating@4.1.2/js/star-rating.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-star-rating@4.1.2/themes/krajee-svg/theme.min.js"></script>
+    <script src="shop.js"></script>
+</body>
+
+</html>
